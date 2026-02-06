@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Amber 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 45px 40px;
+      border-radius: 24px;
+      text-align: center;
+      width: 360px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+    }
+
+    button {
+      padding: 12px 28px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      left: 40px;
+      box-shadow: 0 10px 20px rgba(255,77,109,0.4);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background: #f2f2f2;
+      right: 40px;
+      color: #555;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result {
+      font-size: 22px;
+      color: #ff4d6d;
+      animation: fadeIn 1s ease;
+    }
+
+    .sub {
+      font-size: 15px;
+      color: #666;
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: red;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Amber 💕</h1>
+    <p>Would you make me the happiest person<br>and be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="result" class="hidden">
+      Yayyy!! 💘  
+      <div class="sub">I can’t wait to make this Valentine’s special with you, Amber ✨</div>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+    const buttons = document.querySelector(".buttons");
+
+    const noTexts = [
+      "Are you sure? 🥺",
+      "Amber please 😭",
+      "Think again 💔",
+      "I’m not giving up 😌",
+      "Okay but… still no? 👀"
+    ];
+
+    let noCount = 0;
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 240 - 120;
+      const y = Math.random() * 140 - 70;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      if (noCount < noTexts.length) {
+        noBtn.textContent = noTexts[noCount];
+        noCount++;
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      buttons.classList.add("hidden");
+      result.classList.remove("hidden");
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = 
+          ["#ff4d6d", "#ffb3c1", "#ffd6e0"][Math.floor(Math.random() * 3)];
+        confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
